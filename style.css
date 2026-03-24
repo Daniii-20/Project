@@ -1,0 +1,513 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+.header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #949090;
+  position: fixed;
+  width: 100%;
+  background: white;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.logo-main {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #000000;
+}
+
+.logo-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  letter-spacing: 6px;
+  margin-top: 6px;
+  color: #000000;
+}
+
+.stripes {
+  width: 30px;
+  cursor: pointer;
+}
+
+.stripes span {
+  display: block;
+  height: 3px;
+  background: black;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+.stripes:hover span {
+  background: #ff6600;
+}
+
+.signin-btn {
+  cursor: pointer;
+  border: 1px solid black;
+  padding: 6px 14px;
+  transition: 0.3s;
+  background: transparent;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.signin-btn:hover {
+  background: #ff6600;
+}
+
+.signin-btn.signout-active {
+  background: #ffffff;
+  border-color: #000000;
+  color: rgb(0, 0, 0);
+}
+
+.signin-btn.signout-active:hover {
+  background: #e65c00;
+}
+
+.side-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: #000000;
+  padding: 80px 20px;
+  transform: translateX(-100%);
+  transition: 1s;
+  z-index: 999;
+}
+
+#menu-toggle:checked ~ .side-menu {
+  transform: translateX(0);
+}
+
+.side-menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.close-btn {
+  color: white;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.5s;
+  z-index: 998;
+}
+
+#menu-toggle:checked ~ .overlay,
+#signin-toggle:checked ~ .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.signin {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgb(235, 235, 235);
+  padding: 30px;
+  width: 300px;
+  transition: 0.4s;
+  z-index: 1001;
+}
+
+#signin-toggle:checked ~ .signin {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.signin input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+.signin button {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.close-signin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.content {
+  padding-top: 80px;
+}
+
+section {
+  min-height: 50vh;
+  padding: 80px 40px 40px 40px;
+  scroll-margin-top: 70px;
+}
+
+.introduction {
+  max-width: 600px;
+  padding: 30px 40px;
+  background-color: #e9e50027;
+  border-left: 6px solid #e63946;
+  border-radius: 12px;
+  margin: 0 auto;
+  margin-top: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.introduction h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.introduction p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#projects h2 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  margin-bottom: 30px;
+}
+
+.projects-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.slider-container {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.project-slide {
+  flex: 0 0 100%;
+  padding: 5px;
+}
+
+.myprojects {
+  border-left: 6px solid #e63946;
+  border-radius: 15px;
+  padding: 20px 18px;
+  background-color: #e9e50027;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.myprojects h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.myprojects p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.go-to {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background-color: #ff000077;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.go-to a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.go-to:hover {
+  background-color: #ff0000aa;
+  transform: scale(1.02);
+}
+
+.slider-arrow {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.slider-arrow:hover {
+  background: #e63946;
+  transform: scale(1.05);
+}
+
+.cv-section {
+  text-align: center;
+}
+
+.cv-section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.cv-box {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #e9e50027;
+  border-left: 6px solid #e63946;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.cv-box p {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.cv-download {
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #ff000077;
+}
+
+.cv-download a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.contact-section h2 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.contact-box {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-info {
+  background-color: #e9e50027;
+  padding: 25px;
+  border-left: 6px solid #e63946;
+  border-radius: 14px;
+}
+
+.contact-info p {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.contact-form {
+  background-color: #e9e50027;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff000077;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background-color: #e63946;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background-color: #ff6600;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+  .logo-main {
+    font-size: 26px;
+    letter-spacing: 3px;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  .side-menu {
+    width: 200px;
+  }
+
+  .projects-slider {
+    gap: 8px;
+    max-width: 90%;
+  }
+
+  .slider-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  .myprojects {
+    padding: 15px 12px;
+  }
+
+  .myprojects h3 {
+    font-size: 18px;
+  }
+
+  .myprojects p {
+    font-size: 12px;
+  }
+
+  .go-to {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  section {
+    padding: 80px 20px 40px 20px;
+  }
+}
+
+body {
+  background: linear-gradient(-45deg, #ffffff, #dbdbdb, #aaaaaa, #929292);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: 0%;
+  }
+}
